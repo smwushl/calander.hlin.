@@ -1,0 +1,128 @@
+import { ImportanceLevel, ScheduleCategory, ScheduleItem } from '../types/schedule';
+import { addDaysToKey, getTodayKey } from '../utils/dateUtils';
+
+export function createInitialSchedules(): ScheduleItem[] {
+  const today = getTodayKey();
+  const tomorrow = addDaysToKey(today, 1);
+  const in2Days = addDaysToKey(today, 2);
+  const in3Days = addDaysToKey(today, 3);
+  const in5Days = addDaysToKey(today, 5);
+  const yesterday = addDaysToKey(today, -1);
+
+  return [
+    {
+      id: 'seed_class_today_1',
+      title: '운영체제 비정기 보강',
+      category: ScheduleCategory.Class,
+      date: today,
+      time: '10:30',
+      endTime: '12:00',
+      importance: ImportanceLevel.High,
+      locationOrCourse: '공학관 302호',
+      memo: '중간고사 범위 보충 강의',
+      completed: false,
+      classMode: 'single',
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'seed_class_today_2',
+      title: 'HCI 캡스톤 세미나',
+      category: ScheduleCategory.Class,
+      date: today,
+      time: '15:00',
+      endTime: '16:30',
+      importance: ImportanceLevel.Medium,
+      locationOrCourse: '디자인관 204호',
+      memo: '프로토타입 1차 피드백',
+      completed: false,
+      classMode: 'single',
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'seed_assignment_today',
+      title: '데이터베이스 ERD 설계 과제',
+      category: ScheduleCategory.Assignment,
+      date: today,
+      time: '23:59',
+      importance: ImportanceLevel.High,
+      locationOrCourse: '데이터베이스론',
+      memo: 'PDF 및 SQL 스크립트 LMS 업로드',
+      completed: false,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'seed_appointment_today',
+      title: '졸업프로젝트 팀플 미팅',
+      category: ScheduleCategory.Appointment,
+      date: today,
+      time: '18:30',
+      importance: ImportanceLevel.Medium,
+      locationOrCourse: '학생회관 2층 스터디룸',
+      memo: '역할 분담 및 일정 확정',
+      completed: false,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'seed_assignment_tomorrow',
+      title: '알고리즘 3주차 코딩 과제',
+      category: ScheduleCategory.Assignment,
+      date: tomorrow,
+      time: '18:00',
+      importance: ImportanceLevel.High,
+      locationOrCourse: '알고리즘 설계',
+      memo: '동적 계획법 4문제 제출',
+      completed: false,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'seed_class_weekly',
+      title: '현대사회와 미디어 (격주/비정규)',
+      category: ScheduleCategory.Class,
+      date: yesterday,
+      time: '13:00',
+      endTime: '14:30',
+      importance: ImportanceLevel.Low,
+      locationOrCourse: '인문관 108호',
+      classMode: 'weekly',
+      repeatDays: [1, 4], // 월, 목
+      repeatUntil: addDaysToKey(today, 45),
+      completed: false,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'seed_appointment_in2days',
+      title: '과 동기 저녁 약속',
+      category: ScheduleCategory.Appointment,
+      date: in2Days,
+      time: '19:00',
+      importance: ImportanceLevel.Low,
+      locationOrCourse: '정문 앞',
+      completed: false,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'seed_assignment_in3days',
+      title: '영어 발표 스크립트 초안 제출',
+      category: ScheduleCategory.Assignment,
+      date: in3Days,
+      time: '22:00',
+      importance: ImportanceLevel.Medium,
+      locationOrCourse: 'Academic English',
+      completed: false,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'seed_class_in5days',
+      title: '컴퓨터네트워크 실습 평가',
+      category: ScheduleCategory.Class,
+      date: in5Days,
+      time: '14:00',
+      endTime: '16:00',
+      importance: ImportanceLevel.High,
+      locationOrCourse: '정보관 실습실 B',
+      classMode: 'single',
+      completed: false,
+      createdAt: new Date().toISOString(),
+    },
+  ];
+}
